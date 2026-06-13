@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M12
+Complete
 
 ## Completed milestones
 
@@ -20,13 +20,15 @@ M8. Minimal idea generation
 M9. Future idea matching
 M10. Temporal workflows
 M11. Langfuse observability
+M12. Synthetic end-to-end vertical slice
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_observability.py` passed.
-- `python -m ruff check --no-cache src tests\test_observability.py` passed.
-- `python -m mypy --no-incremental --no-sqlite-cache src` passed.
-- `.\scripts\run_checks.ps1 -Fast` passed.
+- `python -m tmmr.cli.run_synthetic_vertical_slice --fixture-dir tests\fixtures\synthetic_psc --cutoff-year 2020 --future-window 2021:2021 --output-dir artifacts\runs\synthetic_psc_2020` passed.
+- `ruff check .` passed.
+- `mypy src` passed.
+- `pytest -q` passed.
+- `python .\scripts\check_no_banned_patterns.py` passed.
 
 ## Current blockers
 
@@ -34,9 +36,57 @@ None.
 
 ## Next action
 
-Start M12 synthetic end-to-end vertical slice from `plan/08_mvp/00_vertical_slice.md`.
+M0 through M12 complete. No remaining implementation milestones.
 
 ## Change log
+
+### M12 synthetic end-to-end vertical slice
+
+- Milestone: M12 complete
+- Files changed:
+  - `src/tmmr/synthetic.py`
+  - `src/tmmr/cli/__init__.py`
+  - `src/tmmr/cli/run_synthetic_vertical_slice.py`
+  - `pyproject.toml`
+  - `tests/fixtures/synthetic_psc/papers.jsonl`
+  - `tests/test_synthetic_vertical_slice.py`
+  - `STATUS.md`
+- Output artifacts:
+  - `artifacts\runs\synthetic_psc_2020\run_manifest.json`
+  - `artifacts\runs\synthetic_psc_2020\source_spans.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\claims.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\mechanism_claims.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\idea_hooks.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\idea_cards.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\future_idea_objects.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\match_decisions.jsonl`
+  - `artifacts\runs\synthetic_psc_2020\metrics.json`
+- Artifact counts:
+  - source spans: 20
+  - claims: 20
+  - mechanism claims: 20
+  - idea hooks: 20
+  - idea cards: 16
+  - future idea objects: 5
+  - match decisions: 80
+- Metrics:
+  - cluster_coverage_M3: 1.0
+  - cluster_coverage_M4: 1.0
+  - novel_cluster_coverage_M3: 1.0
+  - novel_cluster_coverage_M4: 1.0
+- Tests run:
+  - `python -m tmmr.cli.run_synthetic_vertical_slice --fixture-dir tests\fixtures\synthetic_psc --cutoff-year 2020 --future-window 2021:2021 --output-dir artifacts\runs\synthetic_psc_2020`
+  - `python -m pytest tests\test_synthetic_vertical_slice.py -q -p no:cacheprovider`
+  - `python -m ruff check --no-cache src\tmmr\synthetic.py src\tmmr\cli\run_synthetic_vertical_slice.py tests\test_synthetic_vertical_slice.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src\tmmr\synthetic.py src\tmmr\cli\run_synthetic_vertical_slice.py tests\test_synthetic_vertical_slice.py`
+  - `ruff check .`
+  - `mypy src`
+  - `pytest -q`
+  - `python .\scripts\check_no_banned_patterns.py`
+- Self-review: passed against AGENTS.md invariants; fake modes are default, generation uses cutoff-visible RetrievalGateway outputs, future records enter only evaluation, and raw PDF-layer artifacts remain blocked before source spans.
+- Result: pass
+- Remaining issues: none
+- Next: none
 
 ### M11 Langfuse observability
 

@@ -36,3 +36,6 @@ exclude = [
 python_version = "3.11"
 strict = true
 files = ["src"]
+cache_dir = "artifacts/mypy_cache"
+sqlite_cache = false
+incremental = false
