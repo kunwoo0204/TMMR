@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M8
+M9
 
 ## Completed milestones
 
@@ -16,12 +16,15 @@ M4. Work-family and cutoff policy
 M5. RetrievalGateway
 M6. Claim/evidence/mechanism extraction
 M7. Memory update and idea hooks
+M8. Minimal idea generation
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_memory.py` passed.
-- `python -m ruff check --no-cache src tests\test_memory.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_idea_generation.py` passed.
+- `python -m ruff check --no-cache src tests\test_idea_generation.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
+- `python .\scripts\check_no_banned_patterns.py` passed.
+- M8 AGENTS.md self-review passed: idea generation retrieves only through `RetrievalGateway`, does not use raw database sessions, and does not access future corpus tables.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
 ## Current blockers
@@ -30,9 +33,27 @@ None.
 
 ## Next action
 
-Start M8 minimal idea generation from `plan/06_loops/01_idea_generation_loop.md`.
+Start M9 future idea matching from `plan/07_evaluation/01_matching_protocol.md`.
 
 ## Change log
+
+### M8 minimal idea generation
+
+- Milestone: M8 complete
+- Files changed:
+  - `src/tmmr/idea_generation.py`
+  - `tests/test_idea_generation.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_idea_generation.py`
+  - `python -m ruff check --no-cache src tests\test_idea_generation.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `python .\scripts\check_no_banned_patterns.py`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Self-review: passed against AGENTS.md invariants for RetrievalGateway-only generation access and future-data isolation.
+- Result: pass
+- Remaining issues: none
+- Next: implement M9 future idea matching
 
 ### M7 memory update and idea hooks
 
