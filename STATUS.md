@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M9
+M10
 
 ## Completed milestones
 
@@ -17,14 +17,13 @@ M5. RetrievalGateway
 M6. Claim/evidence/mechanism extraction
 M7. Memory update and idea hooks
 M8. Minimal idea generation
+M9. Future idea matching
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_idea_generation.py` passed.
-- `python -m ruff check --no-cache src tests\test_idea_generation.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_evaluation.py` passed.
+- `python -m ruff check --no-cache src tests\test_evaluation.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
-- `python .\scripts\check_no_banned_patterns.py` passed.
-- M8 AGENTS.md self-review passed: idea generation retrieves only through `RetrievalGateway`, does not use raw database sessions, and does not access future corpus tables.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
 ## Current blockers
@@ -33,9 +32,25 @@ None.
 
 ## Next action
 
-Start M9 future idea matching from `plan/07_evaluation/01_matching_protocol.md`.
+Start M10 Temporal workflow mocks from `plan/03_runtime/01_temporal_workflows.md`.
 
 ## Change log
+
+### M9 future idea matching
+
+- Milestone: M9 complete
+- Files changed:
+  - `src/tmmr/evaluation.py`
+  - `tests/test_evaluation.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest tests\test_evaluation.py -q -p no:cacheprovider`
+  - `python -m ruff check --no-cache src\tmmr\evaluation.py tests\test_evaluation.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src\tmmr\evaluation.py tests\test_evaluation.py`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: none
+- Next: implement M10 deterministic workflow classes and idempotent mocked activities
 
 ### M8 minimal idea generation
 
