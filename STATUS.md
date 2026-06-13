@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M10
+M11
 
 ## Completed milestones
 
@@ -18,11 +18,12 @@ M6. Claim/evidence/mechanism extraction
 M7. Memory update and idea hooks
 M8. Minimal idea generation
 M9. Future idea matching
+M10. Temporal workflows
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_evaluation.py` passed.
-- `python -m ruff check --no-cache src tests\test_evaluation.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_workflows.py` passed.
+- `python -m ruff check --no-cache src tests\test_workflows.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
@@ -32,9 +33,25 @@ None.
 
 ## Next action
 
-Start M10 Temporal workflow mocks from `plan/03_runtime/01_temporal_workflows.md`.
+Start M11 Langfuse observability from `plan/03_runtime/04_observability_cost.md`.
 
 ## Change log
+
+### M10 Temporal workflows
+
+- Milestone: M10 complete
+- Files changed:
+  - `src/tmmr/workflows.py`
+  - `tests/test_workflows.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_workflows.py`
+  - `python -m ruff check --no-cache src tests\test_workflows.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: Temporal runtime package is not installed locally; M10 uses deterministic workflow facades and mocked idempotent activities for unit coverage.
+- Next: implement M11 Langfuse fake observability
 
 ### M9 future idea matching
 
