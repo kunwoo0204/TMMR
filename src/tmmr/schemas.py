@@ -347,6 +347,38 @@ class MechanismClaim(TmmrModel):
         return self.target_node.node_id
 
 
+class WikiParagraph(TmmrModel):
+    paragraph_id: str = Field(min_length=1)
+    wiki_page_id: str = Field(min_length=1)
+    markdown_text: str = Field(min_length=1)
+    claim_ids: list[str] = Field(default_factory=list)
+    source_span_ids: list[str] = Field(default_factory=list)
+    mechanism_claim_ids: list[str] = Field(default_factory=list)
+    version: str = Field(default="v1", min_length=1)
+    created_by_run_id: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def asserted_paragraph_must_cite_memory(self) -> WikiParagraph:
+        if not self.claim_ids and not self.mechanism_claim_ids:
+            raise ValueError("WikiParagraph assertions require claim or mechanism citations")
+        if self.claim_ids and not self.source_span_ids:
+            raise ValueError("WikiParagraph claim citations require source_span_ids")
+        return self
+
+
+class WikiPage(TmmrModel):
+    wiki_page_id: str = Field(min_length=1)
+    page_type: Literal[
+        "problem",
+        "intervention",
+        "mechanism",
+        "evidence_method",
+        "idea_hook",
+    ]
+    title: str = Field(min_length=1)
+    paragraphs: list[WikiParagraph] = Field(default_factory=list)
+
+
 class IdeaHook(TmmrModel):
     idea_hook_id: str = Field(min_length=1)
     domain: str = Field(min_length=1)

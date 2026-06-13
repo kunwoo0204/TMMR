@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M7
+M8
 
 ## Completed milestones
 
@@ -15,11 +15,12 @@ M3. Text/XML/PDF-text-layer ingestion
 M4. Work-family and cutoff policy
 M5. RetrievalGateway
 M6. Claim/evidence/mechanism extraction
+M7. Memory update and idea hooks
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_extraction.py` passed.
-- `python -m ruff check --no-cache src tests\test_extraction.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_memory.py` passed.
+- `python -m ruff check --no-cache src tests\test_memory.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
@@ -29,9 +30,27 @@ None.
 
 ## Next action
 
-Start M7 memory update and idea hooks from `plan/06_loops/00_memory_update_loop.md`.
+Start M8 minimal idea generation from `plan/06_loops/01_idea_generation_loop.md`.
 
 ## Change log
+
+### M7 memory update and idea hooks
+
+- Milestone: M7 complete
+- Files changed:
+  - `src/tmmr/memory.py`
+  - `src/tmmr/schemas.py`
+  - `tests/test_ingestion.py`
+  - `tests/test_memory.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest tests\test_memory.py -q -p no:cacheprovider`
+  - `python -m ruff check --no-cache src\tmmr\memory.py tests\test_memory.py src\tmmr\schemas.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src\tmmr\memory.py tests\test_memory.py src\tmmr\schemas.py`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: none
+- Next: implement M8 minimal idea generation graph and self-review
 
 ### M6 claim/evidence/mechanism extraction
 
