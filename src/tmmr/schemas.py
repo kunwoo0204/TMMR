@@ -504,7 +504,11 @@ class RetrievalResult(TmmrModel):
 
     @model_validator(mode="after")
     def result_must_prove_visibility(self) -> RetrievalResult:
-        if not self.cutoff_visible:
+        evaluator_future_access = bool(
+            self.visibility_proof.get("evaluation_mode")
+            and self.visibility_proof.get("future_target")
+        )
+        if not self.cutoff_visible and not evaluator_future_access:
             raise ValueError("retrieval results must be cutoff visible")
         if not self.visibility_proof:
             raise ValueError("retrieval results require visibility proof")

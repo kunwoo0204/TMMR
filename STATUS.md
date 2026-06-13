@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M5
+M6
 
 ## Completed milestones
 
@@ -13,12 +13,15 @@ M1. Core Pydantic schemas
 M2. Database schema
 M3. Text/XML/PDF-text-layer ingestion
 M4. Work-family and cutoff policy
+M5. RetrievalGateway
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_cutoff_policy.py tests\test_ingestion.py` passed.
-- `python -m ruff check --no-cache src tests\test_cutoff_policy.py tests\test_ingestion.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_retrieval_gateway.py` passed.
+- `python -m ruff check --no-cache src tests\test_retrieval_gateway.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
+- `python .\scripts\check_no_banned_patterns.py` passed.
+- M5 AGENTS.md self-review passed: RetrievalGateway blocks future generation access, evaluator future access requires evaluation mode, raw PDF-layer artifacts are blocked, and direct SQLAlchemy sessions remain in storage repositories only.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
 ## Current blockers
@@ -27,9 +30,27 @@ None.
 
 ## Next action
 
-Start M5 RetrievalGateway from `plan/03_runtime/03_retrieval_gateway.md`.
+Start M6 claim/evidence/mechanism extraction from `plan/04_agents/01_extraction_agents.md`.
 
 ## Change log
+
+### M5 RetrievalGateway
+
+- Milestone: M5 complete
+- Files changed:
+  - `src/tmmr/retrieval.py`
+  - `tests/test_retrieval_gateway.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_retrieval_gateway.py`
+  - `python -m ruff check --no-cache src tests\test_retrieval_gateway.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `python .\scripts\check_no_banned_patterns.py`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Self-review: passed against AGENTS.md invariants for raw PDF handling, source-span grounding, future access, and repository-only database session use.
+- Result: pass
+- Remaining issues: none
+- Next: implement M6 extraction agents
 
 ### M4 work-family and cutoff policy
 
