@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M6
+M7
 
 ## Completed milestones
 
@@ -14,14 +14,13 @@ M2. Database schema
 M3. Text/XML/PDF-text-layer ingestion
 M4. Work-family and cutoff policy
 M5. RetrievalGateway
+M6. Claim/evidence/mechanism extraction
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_retrieval_gateway.py` passed.
-- `python -m ruff check --no-cache src tests\test_retrieval_gateway.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_extraction.py` passed.
+- `python -m ruff check --no-cache src tests\test_extraction.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
-- `python .\scripts\check_no_banned_patterns.py` passed.
-- M5 AGENTS.md self-review passed: RetrievalGateway blocks future generation access, evaluator future access requires evaluation mode, raw PDF-layer artifacts are blocked, and direct SQLAlchemy sessions remain in storage repositories only.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
 ## Current blockers
@@ -30,9 +29,25 @@ None.
 
 ## Next action
 
-Start M6 claim/evidence/mechanism extraction from `plan/04_agents/01_extraction_agents.md`.
+Start M7 memory update and idea hooks from `plan/06_loops/00_memory_update_loop.md`.
 
 ## Change log
+
+### M6 claim/evidence/mechanism extraction
+
+- Milestone: M6 complete
+- Files changed:
+  - `src/tmmr/extraction.py`
+  - `tests/test_extraction.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_extraction.py`
+  - `python -m ruff check --no-cache src tests\test_extraction.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: none
+- Next: implement M7 memory update and idea hooks
 
 ### M5 RetrievalGateway
 
