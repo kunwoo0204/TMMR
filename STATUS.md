@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M11
+M12
 
 ## Completed milestones
 
@@ -19,11 +19,12 @@ M7. Memory update and idea hooks
 M8. Minimal idea generation
 M9. Future idea matching
 M10. Temporal workflows
+M11. Langfuse observability
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_workflows.py` passed.
-- `python -m ruff check --no-cache src tests\test_workflows.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_observability.py` passed.
+- `python -m ruff check --no-cache src tests\test_observability.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
@@ -33,9 +34,25 @@ None.
 
 ## Next action
 
-Start M11 Langfuse observability from `plan/03_runtime/04_observability_cost.md`.
+Start M12 synthetic end-to-end vertical slice from `plan/08_mvp/00_vertical_slice.md`.
 
 ## Change log
+
+### M11 Langfuse observability
+
+- Milestone: M11 complete
+- Files changed:
+  - `src/tmmr/observability.py`
+  - `tests/test_observability.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_observability.py`
+  - `python -m ruff check --no-cache src tests\test_observability.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: real Langfuse client is not configured locally; fake client mode is default and covered by tests.
+- Next: implement M12 synthetic vertical slice
 
 ### M10 Temporal workflows
 
