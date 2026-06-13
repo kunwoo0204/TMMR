@@ -4,15 +4,17 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M0
+M1
 
 ## Completed milestones
 
-None yet.
+M0. Repository bootstrap
 
 ## Latest test results
 
-No tests run yet.
+- `py -3.12 .\scripts\verify_bootstrap.py` passed.
+- `.\scripts\run_checks.ps1 -Fast` passed.
+- `.\scripts\run_checks.ps1 -Full` passed.
 
 ## Current blockers
 
@@ -20,9 +22,28 @@ None.
 
 ## Next action
 
-Run preflight and start M0 repository bootstrap.
+Start M1 core Pydantic schemas from `plan/05_schemas/02_pydantic_models.md`.
 
 ## Change log
+
+### M0 repository bootstrap
+
+- Milestone: M0 complete
+- Files changed:
+  - `pyproject.toml`
+  - `src/tmmr/__init__.py`
+  - `src/tmmr/py.typed`
+  - `tests/test_bootstrap.py`
+  - `scripts/verify_bootstrap.py`
+  - `scripts/run_checks.ps1`
+  - `STATUS.md`
+- Tests run:
+  - `py -3.12 .\scripts\verify_bootstrap.py`
+  - `.\scripts\run_checks.ps1 -Fast`
+  - `.\scripts\run_checks.ps1 -Full`
+- Result: pass
+- Remaining issues: none
+- Next: implement M1 core Pydantic schemas
 
 ### Initial
 

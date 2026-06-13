@@ -1,0 +1,10 @@
+PLAN.md
+pyproject.toml
+src/tmmr/__init__.py
+src/tmmr/py.typed
+src/tmmr.egg-info/PKG-INFO
+src/tmmr.egg-info/SOURCES.txt
+src/tmmr.egg-info/dependency_links.txt
+src/tmmr.egg-info/requires.txt
+src/tmmr.egg-info/top_level.txt
+tests/test_bootstrap.py

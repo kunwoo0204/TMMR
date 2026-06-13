@@ -6,22 +6,30 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+function Invoke-ProjectPython {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        & py -3.12 @args
+    } else {
+        & python @args
+    }
+}
+
 if ($Fast) {
     Write-Host "[TMMR] Running fast checks..."
-    ruff check .
-    pytest -q
-    python .\scripts\check_no_banned_patterns.py
+    Invoke-ProjectPython -m ruff check --no-cache pyproject.toml src tests scripts
+    Invoke-ProjectPython -m pytest -q -p no:cacheprovider
+    Invoke-ProjectPython .\scripts\check_no_banned_patterns.py
     exit 0
 }
 
 if ($Full) {
     Write-Host "[TMMR] Running full checks..."
-    ruff check .
+    Invoke-ProjectPython -m ruff check --no-cache pyproject.toml src tests scripts
     if (-not $NoType) {
-        mypy src
+        Invoke-ProjectPython -m mypy --no-incremental --no-sqlite-cache src
     }
-    pytest -q
-    python .\scripts\check_no_banned_patterns.py
+    Invoke-ProjectPython -m pytest -q -p no:cacheprovider
+    Invoke-ProjectPython .\scripts\check_no_banned_patterns.py
     exit 0
 }
 
