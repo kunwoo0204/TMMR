@@ -4,18 +4,19 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M3
+M4
 
 ## Completed milestones
 
 M0. Repository bootstrap
 M1. Core Pydantic schemas
 M2. Database schema
+M3. Text/XML/PDF-text-layer ingestion
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_storage.py` passed.
-- `python -m ruff check --no-cache src tests\test_storage.py alembic` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_ingestion.py` passed.
+- `python -m ruff check --no-cache src tests\test_ingestion.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
@@ -25,9 +26,25 @@ None.
 
 ## Next action
 
-Start M3 text/XML/PDF-text-layer ingestion from `plan/01_corpus/02_text_xml_pdf_ingestion.md`.
+Start M4 work-family and cutoff policy from `plan/01_corpus/01_public_date_work_family.md`.
 
 ## Change log
+
+### M3 text/XML/PDF-text-layer ingestion
+
+- Milestone: M3 complete
+- Files changed:
+  - `src/tmmr/ingestion.py`
+  - `tests/test_ingestion.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_ingestion.py`
+  - `python -m ruff check --no-cache src tests\test_ingestion.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: none
+- Next: implement M4 work-family and cutoff policy
 
 ### M2 database schema
 
