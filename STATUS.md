@@ -4,7 +4,7 @@ Codex must update this file after each meaningful checkpoint.
 
 ## Current milestone
 
-M4
+M5
 
 ## Completed milestones
 
@@ -12,11 +12,12 @@ M0. Repository bootstrap
 M1. Core Pydantic schemas
 M2. Database schema
 M3. Text/XML/PDF-text-layer ingestion
+M4. Work-family and cutoff policy
 
 ## Latest test results
 
-- `python -m pytest -q -p no:cacheprovider tests\test_ingestion.py` passed.
-- `python -m ruff check --no-cache src tests\test_ingestion.py` passed.
+- `python -m pytest -q -p no:cacheprovider tests\test_cutoff_policy.py tests\test_ingestion.py` passed.
+- `python -m ruff check --no-cache src tests\test_cutoff_policy.py tests\test_ingestion.py` passed.
 - `python -m mypy --no-incremental --no-sqlite-cache src` passed.
 - `.\scripts\run_checks.ps1 -Fast` passed.
 
@@ -26,9 +27,26 @@ None.
 
 ## Next action
 
-Start M4 work-family and cutoff policy from `plan/01_corpus/01_public_date_work_family.md`.
+Start M5 RetrievalGateway from `plan/03_runtime/03_retrieval_gateway.md`.
 
 ## Change log
+
+### M4 work-family and cutoff policy
+
+- Milestone: M4 complete
+- Files changed:
+  - `src/tmmr/policy.py`
+  - `src/tmmr/ingestion.py`
+  - `tests/test_cutoff_policy.py`
+  - `STATUS.md`
+- Tests run:
+  - `python -m pytest -q -p no:cacheprovider tests\test_cutoff_policy.py tests\test_ingestion.py`
+  - `python -m ruff check --no-cache src tests\test_cutoff_policy.py tests\test_ingestion.py`
+  - `python -m mypy --no-incremental --no-sqlite-cache src`
+  - `.\scripts\run_checks.ps1 -Fast`
+- Result: pass
+- Remaining issues: none
+- Next: implement M5 RetrievalGateway
 
 ### M3 text/XML/PDF-text-layer ingestion
 
