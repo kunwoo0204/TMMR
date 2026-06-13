@@ -1,10 +1,14 @@
 .venv/
 __pycache__/
 .pytest_cache/
+pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
+src/*.egg-info/
 .env
 artifacts/
+artifacts/runs/
 *.pyc
 *.pyo
 *.pyd
