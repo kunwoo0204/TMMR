@@ -1,0 +1,6 @@
+[features]
+goals = true
+
+# Recommended starting mode for TMMR local work:
+# sandbox = "workspace-write"
+# approval_policy = "on-request"

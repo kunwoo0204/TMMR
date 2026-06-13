@@ -1,0 +1,7 @@
+$ErrorActionPreference = "Stop"
+Write-Host "1. Run: python .\scripts\verify_bootstrap.py"
+Write-Host "2. Run Codex CLI from C:\TMMR: codex"
+Write-Host "3. In another PowerShell, copy preflight: .\scripts\copy_codex_prompt.ps1 -Name preflight"
+Write-Host "4. Paste into Codex CLI."
+Write-Host "5. If OK, copy Goal 1: .\scripts\copy_codex_prompt.ps1 -Name goal1"
+Write-Host "6. Paste into Codex CLI."

@@ -1,0 +1,1 @@
+/plan Read AGENTS.md, PLAN.md, ROADMAP.md, TESTING.md, STATUS.md, and the plan/ directory. Verify that the repository is ready for a /goal run. Check whether any required files are missing. Do not implement yet. Produce a concise setup report and the exact goal text you recommend using next.

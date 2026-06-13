@@ -1,0 +1,1 @@
+/review Review the current repository against AGENTS.md, ROADMAP.md, and TESTING.md. Focus on architecture violations, missing tests, future corpus leakage, raw PDF-to-LLM paths, missing source_span_id, EvidenceNode/MechanismNode confusion, RetrievalGateway bypasses, and unapproved dependencies. Produce a concise review with required fixes.
